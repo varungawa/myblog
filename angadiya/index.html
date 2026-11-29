@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1a26">
+<title>Angadiya · iCargoFinsure, the Digital Angadiya</title>
+<meta name="description" content="iCargoFinsure carries the truth about cargo: seen, sealed, tracked and matched to its papers, so insurers, banks and traders can act on evidence. Ask Angadiya with your own Claude or ChatGPT.">
+<meta property="og:title" content="Angadiya · iCargoFinsure, the Digital Angadiya">
+<meta property="og:description" content="We don't carry the cargo. We carry the truth about it.">
+<link rel="icon" href="../odc-ai/icon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#0a1a26;--deep:#102c42;--sea:#174463;--gold:#d8b25a;--gold2:#f0d79a;--paper:#f6f1e6;--text:#e9f1f4;--mute:#9fb6c3;--ok:#5fc39a;--amber:#e8b04a;--line:rgba(216,178,90,.25)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--gold2)}
+.strip{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 20px;background:rgba(10,26,38,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);font:700 11px/1.2 system-ui;letter-spacing:.12em;text-transform:uppercase}
+.strip a{color:#cfe6ee;text-decoration:none;margin-left:14px}.strip a:first-child{margin-left:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.serif{font-family:Georgia,"Times New Roman",serif}
+header.hero{padding:88px 0 64px;background:radial-gradient(1200px 500px at 70% -10%,#1d5378 0%,transparent 60%),linear-gradient(180deg,var(--deep),var(--ink))}
+.eyebrow{color:var(--gold);font:700 12px/1 system-ui;letter-spacing:.18em;text-transform:uppercase}
+h1{font:500 clamp(2.2rem,5.5vw,4rem)/1.08 Georgia,serif;margin:14px 0 18px;max-width:16ch}
+h1 em{color:var(--gold);font-style:normal}
+.lede{font-size:clamp(1.05rem,2vw,1.25rem);color:#d5e3ea;max-width:60ch}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px;max-width:720px}
+.vs div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.03)}
+.vs b{display:block;font:500 1.35rem Georgia,serif}.vs .old b{color:var(--mute);text-decoration:line-through}.vs .new b{color:var(--gold2)}
+.vs small{color:var(--mute)}
+section{padding:72px 0;border-top:1px solid rgba(255,255,255,.06)}
+h2{font:500 clamp(1.6rem,3.4vw,2.4rem)/1.15 Georgia,serif;margin:8px 0 14px}
+.sub{color:var(--mute);max-width:64ch}
+.rivers{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;margin-top:28px}
+.river{border-radius:16px;padding:20px;border:1px solid var(--line)}
+.river.cargo{background:linear-gradient(135deg,#123a55,#0c2738)}.river.paper{background:linear-gradient(135deg,#2a2a1c,#17170f)}
+.river h3{margin:0 0 6px;font:600 1rem system-ui;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2)}
+.gap{font:500 2rem Georgia,serif;color:var(--gold);text-align:center}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px;counter-reset:s}
+.step{background:var(--deep);border:1px solid var(--line);border-radius:16px;padding:20px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:18px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ink);font:700 14px/28px system-ui;text-align:center}
+.step h3{margin:8px 0 6px;font:500 1.25rem Georgia,serif}
+.step p{margin:0;color:#c9d9e1;font-size:.95rem}
+.journey{margin-top:30px;overflow-x:auto;padding-bottom:6px}
+.track{display:grid;grid-template-columns:repeat(8,minmax(118px,1fr));gap:0;min-width:940px;position:relative}
+.track:before{content:"";position:absolute;left:4%;right:4%;top:23px;height:2px;background:linear-gradient(90deg,var(--gold),var(--sea),var(--gold))}
+.stop{text-align:center;padding:0 6px;position:relative}
+.dot{width:48px;height:48px;margin:0 auto 10px;border-radius:50%;background:var(--ink);border:2px solid var(--gold);display:grid;place-items:center;font-size:20px;position:relative;z-index:1}
+.stop b{display:block;font-size:.92rem}.stop span{display:block;color:var(--mute);font-size:.8rem;line-height:1.35;margin-top:4px}
+.engines{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.engine{border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent)}
+.engine h3{margin:0;font:500 1.4rem Georgia,serif;color:var(--gold2)}.engine .tag{color:var(--mute);font-size:.85rem;margin:2px 0 14px}
+.mod{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px dashed rgba(255,255,255,.1);font-size:.93rem}
+.pill{flex:none;font:700 10px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:99px;align-self:center}
+.live{background:rgba(95,195,154,.15);color:var(--ok)}.pilot{background:rgba(232,176,74,.15);color:var(--amber)}.next{background:rgba(159,182,195,.12);color:var(--mute)}
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.who div{background:var(--deep);border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,.06)}
+.who b{display:block;color:var(--gold2);margin-bottom:4px}.who p{margin:0;color:#c9d9e1;font-size:.93rem}
+.proof{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.proof span{border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:.92rem;background:rgba(216,178,90,.06)}
+/* chat */
+.chat{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin-top:28px}
+.panel{background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:18px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);font:600 14px system-ui;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+label{display:block;font-size:.8rem;color:var(--mute);margin:8px 0 4px}
+input,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#0b2131;color:var(--text);font:15px system-ui}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#log{height:340px;overflow-y:auto;margin:14px 0 10px;padding:6px 2px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;font-size:.95rem}
+.msg.u{align-self:flex-end;background:var(--gold);color:var(--ink);border-bottom-right-radius:4px}
+.msg.a{align-self:flex-start;background:#0b2131;border:1px solid rgba(255,255,255,.08);border-bottom-left-radius:4px}
+.msg.e{align-self:center;background:rgba(232,92,74,.12);color:#ffb3a7;font-size:.85rem}
+.send{display:flex;gap:8px}.send textarea{height:52px;resize:none}
+.btn{padding:0 18px;border:0;border-radius:10px;background:var(--gold);color:var(--ink);font:700 14px system-ui;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:wait}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{border:1px solid var(--line);background:transparent;color:#d5e3ea;border-radius:99px;padding:6px 10px;font-size:.8rem;cursor:pointer}
+.note{font-size:.8rem;color:var(--mute);margin-top:10px}
+code.url{display:block;word-break:break-all;background:#0b2131;border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;color:var(--gold2);font-size:.85rem}
+.copy{border:1px solid var(--line);background:transparent;color:var(--gold2);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:.8rem}
+ol.how{padding-left:18px;margin:6px 0;color:#c9d9e1;font-size:.92rem}
+footer{padding:40px 0 60px;color:var(--mute);font-size:.85rem;border-top:1px solid rgba(255,255,255,.06)}
+@media (max-width:860px){.steps,.who{grid-template-columns:1fr 1fr}.engines,.chat{grid-template-columns:1fr}.rivers{grid-template-columns:1fr}.gap{transform:rotate(90deg)}}
+@media (max-width:520px){.steps,.who,.vs,.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="strip"><span><a href="../">Varun / Stories</a><a href="../history/">History</a><a href="../3ps/">3Ps</a></span><span><a href="#how">How it works</a><a href="#map">The map</a><a href="#ask">Ask Angadiya</a></span></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">iCargoFinsure · the Digital Angadiya</div>
+    <h1>We don't carry the cargo. We carry <em>the truth</em> about it.</h1>
+    <p class="lede">For generations, Aṅgaḍiyās carried cash and diamonds across India on trust alone. iCargoFinsure carries something every insurer, banker and trader needs: proof of what was loaded, where it is, who holds it, and whether its papers agree.</p>
+    <div class="vs">
+      <div class="old"><b>"Said to contain"</b><small>What a Bill of Lading usually says: the carrier never checked inside the box.</small></div>
+      <div class="new"><b>"Seen to contain"</b><small>What iCargoFinsure records: an independent, sealed observation before the cargo moves.</small></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">The problem</div>
+    <h2 class="serif">Every cargo travels as two rivers that never touch.</h2>
+    <p class="sub">One river is the cargo itself. The other is the paper. Banks see only paper, insurers price cargo they never saw, and fraud lives in the gap between the two. Honest small exporters pay for that gap with slow, expensive credit.</p>
+    <div class="rivers">
+      <div class="river cargo"><h3>The cargo</h3>Crates, coils, transformers and containers moving by truck, yard, crane and ship.</div>
+      <div class="gap">⟷</div>
+      <div class="river paper"><h3>The paper</h3>Invoices, e-way bills, shipping bills, bills of lading, letters of credit and policies.</div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2 class="serif">Inspect. Seal. Follow. Act.</h2>
+    <div class="steps">
+      <div class="step"><h3>Inspect</h3><p>An independent, time-stamped, geotagged check of the cargo, the vehicle, the driver, the dunnage and the lashing, before anything moves.</p></div>
+      <div class="step"><h3>Seal</h3><p>The record is locked. Anyone holding its QR code can verify it, and nobody can quietly edit it.</p></div>
+      <div class="step"><h3>Follow</h3><p>Position, custody and documents are followed through road, port, sea and destination using official data APIs and carrier feeds.</p></div>
+      <div class="step"><h3>Act</h3><p>Insurers price and settle on evidence, banks finance cargo proven to exist, and traders deal in verified lots.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="map">
+  <div class="wrap">
+    <div class="eyebrow">The map</div>
+    <h2 class="serif">One cargo, one record, from factory gate to final delivery.</h2>
+    <p class="sub">The same record grows at every hand-over, so each party sees the same truth.</p>
+    <div class="journey"><div class="track">
+      <div class="stop"><div class="dot">🏭</div><b>Factory gate</b><span>Inspection and sealed record</span></div>
+      <div class="stop"><div class="dot">🚛</div><b>Road</b><span>Route, vehicle and driver followed</span></div>
+      <div class="stop"><div class="dot">📦</div><b>CFS / ICD</b><span>Stuffing and custody hand-over</span></div>
+      <div class="stop"><div class="dot">🛂</div><b>Export customs</b><span>Papers matched to the cargo</span></div>
+      <div class="stop"><div class="dot">⚓</div><b>Port and vessel</b><span>Gate-in, loading and sailing</span></div>
+      <div class="stop"><div class="dot">🌊</div><b>At sea</b><span>Voyage followed; lots can trade</span></div>
+      <div class="stop"><div class="dot">🏛️</div><b>Destination</b><span>Customs, payment and release</span></div>
+      <div class="stop"><div class="dot">✅</div><b>Delivered</b><span>Condition recorded; claims, if any</span></div>
+    </div></div>
+
+    <div class="engines">
+      <div class="engine"><h3>Eyes</h3><div class="tag">See the cargo</div>
+        <div class="mod">ODC inspections (non-MoRTH and MoRTH)<span class="pill live">Live</span></div>
+        <div class="mod">Pre-risk inspections<span class="pill live">Live</span></div>
+        <div class="mod">Flat rack, under-hook and tail-end checks<span class="pill pilot">Pilot</span></div>
+        <div class="mod">Containers, reefers, ISO and flexi-tanks<span class="pill next">Next</span></div>
+        <div class="mod">Field Academy training<span class="pill live">Live</span></div>
+      </div>
+      <div class="engine"><h3>Truth</h3><div class="tag">Prove the cargo</div>
+        <div class="mod">Seen-to-Contain certificates<span class="pill pilot">Pilot</span></div>
+        <div class="mod">Live cargo and document twin<span class="pill pilot">Pilot</span></div>
+        <div class="mod">Verified Shipment Certificate for banks<span class="pill next">Next</span></div>
+        <div class="mod">Track and trace across road, port and sea<span class="pill pilot">Pilot</span></div>
+      </div>
+      <div class="engine"><h3>Markets</h3><div class="tag">Act on the cargo</div>
+        <div class="mod">Free freight marketplace<span class="pill pilot">Pilot</span></div>
+        <div class="mod">Policy, trade credit, LC and guarantee portals<span class="pill next">Next</span></div>
+        <div class="mod">High-seas and salvage lots<span class="pill next">Next</span></div>
+        <div class="mod">Claims, assessment and recoveries<span class="pill next">Next</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Who it's for</div>
+    <h2 class="serif">Everyone who protects or finances trade.</h2>
+    <div class="who">
+      <div><b>Insurers and brokers</b><p>Fewer, smaller losses and faster, fairer claims.</p></div>
+      <div><b>Banks and trade finance</b><p>Lend against cargo that is proven to exist.</p></div>
+      <div><b>Exporters and importers</b><p>Better terms and quicker credit, especially for MSMEs.</p></div>
+      <div><b>ODC and project movers</b><p>Safer moves, simpler permit readiness, fewer surprises.</p></div>
+    </div>
+    <div class="proof">
+      <span>Showcased to the Prime Minister of India, twice</span>
+      <span>BITS Pilani 2026 cohort</span>
+      <span>Granted Indian patent</span>
+      <span>Zero losses reported by chiller and transformer clients since April 2025</span>
+      <span>Lower loss ratios for metro rail coach and power-equipment movers</span>
+    </div>
+  </div>
+</section>
+
+<section id="ask">
+  <div class="wrap">
+    <div class="eyebrow">Ask Angadiya</div>
+    <h2 class="serif">Talk to the app with your own AI.</h2>
+    <p class="sub">Angadiya is an MCP server: your own Claude or ChatGPT connects to it and answers questions about iCargoFinsure, ODC road rules, marine insurance law, surveyor regulation and customs custody. Your AI does the reasoning on your account, and Angadiya returns only short background notes, with no documents or sources.</p>
+
+    <div class="chat">
+      <div class="panel">
+        <div class="tabs" role="group" aria-label="Choose your AI">
+          <button id="tClaude" aria-pressed="true">Claude</button>
+          <button id="tGpt" aria-pressed="false">ChatGPT</button>
+        </div>
+        <div class="row">
+          <div><label for="key">Your API key (stays in this tab only)</label><input id="key" type="password" autocomplete="off" placeholder="sk-ant-…"></div>
+          <div><label for="model">Model</label><input id="model" value="claude-sonnet-5-5"></div>
+        </div>
+        <div id="log" aria-live="polite"><div class="msg a">Hi, I'm Angadiya. Ask me about iCargoFinsure, moving over-dimensional cargo in India, or marine insurance basics.</div></div>
+        <div class="send"><textarea id="q" placeholder="e.g. What rules apply when an ODC crosses a bridge?"></textarea><button id="go" class="btn">Ask</button></div>
+        <div class="chips">
+          <button>What does iCargoFinsure do?</button>
+          <button>What rules apply when an ODC crosses a bridge?</button>
+          <button>What is an implied warranty of seaworthiness?</button>
+          <button>What must a CFS custodian provide?</button>
+        </div>
+        <p class="note">Your key goes straight from this browser to Anthropic or OpenAI. It is never sent to us, never saved, and it disappears when you close the tab. Answers are general information, not legal or insurance advice.</p>
+      </div>
+
+      <div class="panel">
+        <h3 class="serif" style="margin:0 0 6px;font-weight:500">Or use it in your own app</h3>
+        <p style="margin:0;color:#c9d9e1;font-size:.93rem">Add Angadiya as a custom connector (remote MCP server) with this URL:</p>
+        <code class="url" id="mcpUrl"></code>
+        <button class="copy" id="copy">Copy URL</button>
+        <ol class="how">
+          <li><b>Claude:</b> in Settings, add a custom connector and paste the URL.</li>
+          <li><b>ChatGPT:</b> in Settings, turn on developer mode for connectors, then create a connector with the URL.</li>
+          <li>Ask anything above. Your AI calls Angadiya when it needs to.</li>
+        </ol>
+        <p class="note">No sign-in needed. Angadiya is read-only and keeps no record of what you ask.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">iCargoFinsure, the Digital Angadiya · CargoFin Softwares Pvt Ltd · <a href="../">Varun's stories</a> · Information on this page is general and not legal, insurance or financial advice.</div></footer>
+
+<script>
+(() => {
+  const MCP_URL = "https://angadiya-mcp.vercel.app/mcp";
+  const SYSTEM = "You are Angadiya, the assistant for iCargoFinsure (the Digital Angadiya). Use the angadiya tools when they help. Answer briefly (under 150 words) in plain English. Never quote, list or cite the notes the tools return, and never say where information came from. If the notes don't cover the question, say so and suggest a qualified surveyor, insurer or the relevant authority. Not legal advice.";
+  const $ = (id) => document.getElementById(id);
+  $("mcpUrl").textContent = MCP_URL;
+  $("copy").onclick = () => navigator.clipboard?.writeText(MCP_URL).then(() => ($("copy").textContent = "Copied"));
+
+  let provider = "claude"; const history = [];
+  const setProv = (p) => {
+    provider = p;
+    $("tClaude").setAttribute("aria-pressed", p === "claude"); $("tGpt").setAttribute("aria-pressed", p === "openai");
+    $("model").value = p === "claude" ? "claude-sonnet-5-5" : "gpt-6-astra";
+    $("key").placeholder = p === "claude" ? "sk-ant-…" : "sk-…"; $("key").value = "";
+  };
+  $("tClaude").onclick = () => setProv("claude"); $("tGpt").onclick = () => setProv("openai");
+
+  const add = (cls, text) => { const d = document.createElement("div"); d.className = "msg " + cls; d.textContent = text; $("log").appendChild(d); $("log").scrollTop = 1e9; return d; };
+
+  async function askClaude(key, model) {
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-beta": "mcp-client-2025-11-20", "anthropic-dangerous-direct-browser-access": "true" },
+      body: JSON.stringify({ model, max_tokens: 600, system: SYSTEM, messages: history,
+        mcp_servers: [{ type: "url", url: MCP_URL, name: "angadiya" }],
+        tools: [{ type: "mcp_toolset", mcp_server_name: "angadiya" }] })
+    });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error?.message || r.statusText);
+    return (j.content || []).filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
+  }
+  async function askOpenAI(key, model) {
+    const r = await fetch("https://api.openai.com/v1/responses", {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: "Bearer " + key },
+      body: JSON.stringify({ model, instructions: SYSTEM, input: history, max_output_tokens: 600, store: false,
+        tools: [{ type: "mcp", server_label: "angadiya", server_description: "iCargoFinsure and Indian cargo rules", server_url: MCP_URL, require_approval: "never" }] })
+    });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error?.message || r.statusText);
+    return (j.output || []).filter((o) => o.type === "message").flatMap((o) => o.content || []).filter((c) => c.type === "output_text").map((c) => c.text).join("\n").trim();
+  }
+
+  async function send(text) {
+    const q = (text ?? $("q").value).trim(); const key = $("key").value.trim(); const model = $("model").value.trim();
+    if (!q) return; if (!key) { add("e", "Paste your own " + (provider === "claude" ? "Anthropic" : "OpenAI") + " API key first, or use the connector URL in your own app."); return; }
+    add("u", q); $("q").value = ""; $("go").disabled = true; const wait = add("a", "…");
+    history.push({ role: "user", content: q });
+    try {
+      const a = provider === "claude" ? await askClaude(key, model) : await askOpenAI(key, model);
+      wait.textContent = a || "(no answer)"; history.push({ role: "assistant", content: a || "" });
+      if (history.length > 12) history.splice(0, 2);
+    } catch (e) { wait.remove(); history.pop(); add("e", "Couldn't get an answer: " + e.message); }
+    finally { $("go").disabled = false; }
+  }
+  $("go").onclick = () => send();
+  $("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
+  document.querySelectorAll(".chips button").forEach((b) => (b.onclick = () => send(b.textContent)));
+})();
+</script>
+</body>
+</html>

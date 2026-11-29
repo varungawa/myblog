@@ -32,7 +32,7 @@ src = re.sub(r'(src|href)="\./', r'\1="{{ROOT}}odc-ai/', src)
 STRIP = (
     '<div class="blog-strip"><a href="{{HOME}}">VARUN / STORIES</a><span>'
     '<a href="#previous">Previous stories</a><a href="{{ROOT}}history/">History</a><a href="{{ROOT}}3ps/">3Ps</a>'
-    '<a href="{{ROOT}}sutras/">Sutras</a><a href="{{ROOT}}odc-ai/pitch.html">Pitch</a></span></div>'
+    '<a href="{{ROOT}}angadiya/">Angadiya</a><a href="{{ROOT}}odc-ai/pitch.html">Pitch</a></span></div>'
 )
 CSS = (
     "<style>.blog-strip{max-width:520px;margin:0 auto;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;"
