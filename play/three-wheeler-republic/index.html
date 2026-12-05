@@ -43,6 +43,7 @@ a{color:var(--yel)}
 .marq p{margin:6px 0 0;font:9px/1.5 var(--px);color:#fff}
 .bezel{margin:16px 16px 0;background:#000;border-radius:14px;padding:12px;border:4px solid #2b2b2b}
 .screen{position:relative;border-radius:6px;overflow:hidden;background:#000}
+.bezel{touch-action:none;cursor:pointer}
 .screen canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none;cursor:pointer}
 .screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0000002e 2px 3px);box-shadow:inset 0 0 40px #0009}
 .deck{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px 22px 0}
@@ -61,12 +62,12 @@ a{color:var(--yel)}
 <main class="room">
 <div class="cab">
 <div class="marq"><h1>Three-Wheeler Republic</h1><p>The Game · 1 player · Common Man</p></div>
-<div class="bezel"><div class="screen"><canvas id="scr" width="320" height="180" aria-label="Game screen. Press A or tap to start."></canvas></div></div>
+<div class="bezel"><div class="screen"><canvas id="scr" width="320" height="180" aria-label="Game screen. Press Space or click to start."></canvas></div></div>
 <div class="deck">
 <div class="dpad" aria-label="Direction pad">
 <button class="k u" data-k="u" aria-label="Up">▲</button><button class="k l" data-k="l" aria-label="Left">◀</button><button class="k r" data-k="r" aria-label="Right">▶</button><button class="k d" data-k="d" aria-label="Down">▼</button>
 </div>
-<div class="mid"><button class="k" id="mute" type="button" aria-pressed="false">Sound on</button><button class="k" id="reset" type="button">Restart</button><small>Keys: arrows<br>A = space / Z</small></div>
+<div class="mid"><button class="k" id="mute" type="button" aria-pressed="false">Sound on</button><button class="k" id="reset" type="button">Restart</button><small>Move: arrow keys<br>A: Space, A key or click</small></div>
 <button class="k abtn" data-k="a" aria-label="A button">A</button>
 </div>
 </div>
@@ -98,7 +99,7 @@ let OT=0;const blink=()=>(OT*2|0)%2===0;
 
 /* input */
 const K={l:0,r:0,u:0,d:0,a:0};let edge=false;
-const map={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',Space:'a',Enter:'a',KeyZ:'a',KeyX:'a'};
+const map={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',Space:'a',KeyA:'a',Enter:'a',KeyZ:'a',KeyX:'a'};
 addEventListener('keydown',e=>{const k=map[e.code];if(!k)return;e.preventDefault();if(k==='a'&&!K.a)edge=true;K[k]=1;wake()});
 addEventListener('keyup',e=>{const k=map[e.code];if(k)K[k]=0});
 document.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;
@@ -106,8 +107,12 @@ document.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;
  const off=()=>{K[k]=0;b.classList.remove('on')};
  b.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,off));
  b.addEventListener('contextmenu',e=>e.preventDefault())});
-C.addEventListener('pointerdown',e=>{e.preventDefault();edge=true;K.a=1;wake()});
-['pointerup','pointerleave','pointercancel'].forEach(t=>C.addEventListener(t,()=>K.a=0));
+const SCR=document.querySelector('.bezel');
+SCR.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();if(!K.a)edge=true;K.a=1;wake()});
+addEventListener('pointerup',()=>{if(!document.querySelector('.abtn.on'))K.a=0});
+SCR.addEventListener('contextmenu',e=>e.preventDefault());
+document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>b.blur()));
+addEventListener('blur',()=>{for(const k in K)K[k]=0});
 const hit=()=>{const p=edge;edge=false;return p};
 
 /* sound */
@@ -240,7 +245,7 @@ const LV=[L1,L2,L3];
 function drawTitle(){sky('#ff9a5a','#ffe3a3');city(OT*20);road(OT*60);rick(176,GR,OT);mtyre(208,GR-46-Math.abs(Math.sin(OT*8))*3,OT);rider(158,GR,OT,true);
  R(0,10,W,48,'#151515dd');tx('THREE-WHEELER',160,16,'#ffc400',16,'center');tx('REPUBLIC: THE GAME',160,40,'#fff',8,'center');
  R(26,64,268,34,'#151515aa');wrap('You are the Common Man. Make sense. See what happens.',160,70,250,'#fff',8,'center');
- if(blink())tx('PRESS A OR TAP',80,108,'#7dffb0',8,'center');if(hi)tx('HI '+hi,316,108,'#fff',8,'right')}
+ if(blink())tx('SPACE / CLICK',80,108,'#7dffb0',8,'center');if(hi)tx('HI '+hi,316,108,'#fff',8,'right')}
 function drawIntro(){R(0,0,W,H,'#151515');const L=LV[lv];R(0,22,W,24,'#ffc400');tx(L.name,160,30,'#151515',8,'center');
  let y=62;for(const s of L.how)y=wrap(s,160,y,288,'#fff',8,'center')+4;
  tx('SENSE SO FAR: '+total,160,134,'#ffd84a',8,'center');if(blink())tx('PRESS A',160,154,'#7dffb0',8,'center')}
