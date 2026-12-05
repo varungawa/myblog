@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151515">
+<meta name="description" content="An old-school arcade game: you are the Common Man trying to make sense of a three-tyred rickshaw and a chaotic double pendulum. The system slaps you every time.">
+<meta property="og:type" content="website"><meta property="og:title" content="Three-Wheeler Republic: The Game">
+<meta property="og:description" content="Push the republic. Steady the chaos. Question the machine. Get slapped.">
+<meta property="og:image" content="https://varungawa.github.io/myblog/assets/story/three-wheeler-republic-cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<title>Three-Wheeler Republic: The Game — Varun's Stories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: an old-school arcade game, loud, pixelated, satirical
+   IDEA a rickshaw-yellow arcade cabinet in a dark chai-stall corner
+   PICTURE the 320x180 pixel-art game screen itself, with scanlines
+   COLOUR night ground #17111c, cabinet yellow #ffc400, ink #151515, red A button #ff4b2b
+   TYPE Press Start 2P for the game and labels, system sans for help text
+   LAYOUT cabinet centred: marquee, screen, control deck; help and links under it */
+:root{color-scheme:dark;--bg:#17111c;--yel:#ffc400;--ink:#151515;--hot:#ff4b2b;--txt:#efe7d6;--mut:#b9ad98;--px:"Press Start 2P",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;background-image:radial-gradient(#ffffff0d 1px,transparent 1.3px);background-size:10px 10px}
+a{color:var(--yel)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:10px max(4vw,16px);font:10px/1.6 var(--px);background:#0d0a10;border-bottom:3px solid var(--yel)}
+.top a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.top span{display:flex;gap:16px;flex-wrap:wrap}
+</style>
+<nav class="top" aria-label="Site"><a href="../../">VARUN / STORIES</a><span><a href="../../">The cartoon</a><a href="../../history/">History</a></span></nav>
+
+<style>
+.room{padding:clamp(16px,3vw,36px) max(4vw,12px) 24px}
+.cab{max-width:780px;margin:0 auto;background:var(--yel);border:5px solid var(--ink);border-radius:22px 22px 10px 10px;box-shadow:0 0 0 6px #2a2030,14px 16px 0 #000;padding:0 0 16px;overflow:hidden}
+.marq{background:var(--ink);color:var(--yel);text-align:center;padding:14px 10px 12px;border-bottom:5px solid #000}
+.marq h1{margin:0;font:400 clamp(14px,3.4vw,24px)/1.3 var(--px);text-shadow:3px 3px 0 var(--hot)}
+.marq p{margin:6px 0 0;font:9px/1.5 var(--px);color:#fff}
+.bezel{margin:16px 16px 0;background:#000;border-radius:14px;padding:12px;border:4px solid #2b2b2b}
+.screen{position:relative;border-radius:6px;overflow:hidden;background:#000}
+.screen canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none;cursor:pointer}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0000002e 2px 3px);box-shadow:inset 0 0 40px #0009}
+.deck{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px 22px 0}
+.dpad{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,48px);gap:4px}
+.k{font:12px var(--px);color:#fff;background:#262626;border:3px solid var(--ink);border-radius:10px;box-shadow:0 4px 0 #000;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;min-height:44px}
+.k.on,.k:active{transform:translateY(3px);box-shadow:0 1px 0 #000;background:#3a3a3a}
+.k:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.dpad .u{grid-area:1/2}.dpad .l{grid-area:2/1}.dpad .r{grid-area:2/3}.dpad .d{grid-area:3/2}
+.mid{display:flex;flex-direction:column;align-items:center;gap:8px}
+.mid .k{font-size:9px;padding:8px 12px;background:#151515}
+.mid small{font:8px/1.6 var(--px);color:var(--ink);text-align:center}
+.abtn{width:92px;height:92px;border-radius:50%;background:var(--hot);font-size:22px;border:5px solid var(--ink);box-shadow:0 6px 0 #7a1a0a}
+.abtn.on,.abtn:active{background:#e03a1c;box-shadow:0 2px 0 #7a1a0a}
+@media(max-width:520px){.dpad{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,44px)}.abtn{width:78px;height:78px}.deck{padding:14px 12px 0;gap:8px}.bezel{margin:12px 10px 0;padding:8px}.mid small{display:none}}
+</style>
+<main class="room">
+<div class="cab">
+<div class="marq"><h1>Three-Wheeler Republic</h1><p>The Game · 1 player · Common Man</p></div>
+<div class="bezel"><div class="screen"><canvas id="scr" width="320" height="180" aria-label="Game screen. Press A or tap to start."></canvas></div></div>
+<div class="deck">
+<div class="dpad" aria-label="Direction pad">
+<button class="k u" data-k="u" aria-label="Up">▲</button><button class="k l" data-k="l" aria-label="Left">◀</button><button class="k r" data-k="r" aria-label="Right">▶</button><button class="k d" data-k="d" aria-label="Down">▼</button>
+</div>
+<div class="mid"><button class="k" id="mute" type="button" aria-pressed="false">Sound on</button><button class="k" id="reset" type="button">Restart</button><small>Keys: arrows<br>A = space / Z</small></div>
+<button class="k abtn" data-k="a" aria-label="A button">A</button>
+</div>
+</div>
+</main>
+
+<style>
+.help{max-width:780px;margin:0 auto;padding:8px max(4vw,12px) 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.help section{background:#221a28;border:2px solid #3a2e44;border-radius:12px;padding:14px 16px}
+.help h2{font:400 11px/1.6 var(--px);color:var(--yel);margin:0 0 8px}
+.help p{margin:0;color:var(--mut);font-size:15px}
+</style>
+<div class="help">
+<section><h2>Level 1: Push the republic</h2><p>Foot-push the rickshaw towards the CNG station. Jump the potholes, grab logic bulbs, dodge breaking news from the roof tyre. The station stays 2 km away.</p></section>
+<section><h2>Level 2: Double pendulum</h2><p>Two-thirds majority, chaos unlocked. Nudge with left and right, hold A to appeal for calm, and keep the red bob in the order ring.</p></section>
+<section><h2>Level 3: Neti neti</h2><p>Fire questions at the three tyres and the roof tyre. They reply with forms. The meditating machine reflects everything back.</p></section>
+</div>
+
+<script>
+{
+const C=document.getElementById('scr'),X=C.getContext('2d'),W=320,H=180,GR=158;
+X.imageSmoothingEnabled=false;
+const F='"Press Start 2P",monospace';
+const pick=a=>a[Math.random()*a.length|0];
+const R=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(Math.round(x),Math.round(y),w,h)};
+const circ=(x,y,r,c)=>{X.fillStyle=c;X.beginPath();X.arc(x,y,r,0,7);X.fill()};
+function tx(s,x,y,c='#fff',sz=8,al='left'){X.font=sz+'px '+F;X.textAlign=al;X.textBaseline='top';X.fillStyle='#000';X.fillText(s,x+1,y+1);X.fillStyle=c;X.fillText(s,x,y)}
+function wrap(s,x,y,mw,c='#fff',sz=8,al='left'){X.font=sz+'px '+F;let line='',yy=y;for(const w of s.split(' ')){const t=line?line+' '+w:w;if(X.measureText(t).width>mw&&line){tx(line,x,yy,c,sz,al);X.font=sz+'px '+F;line=w;yy+=sz+5}else line=t}if(line)tx(line,x,yy,c,sz,al);return yy+sz+5}
+let OT=0;const blink=()=>(OT*2|0)%2===0;
+
+/* input */
+const K={l:0,r:0,u:0,d:0,a:0};let edge=false;
+const map={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',Space:'a',Enter:'a',KeyZ:'a',KeyX:'a'};
+addEventListener('keydown',e=>{const k=map[e.code];if(!k)return;e.preventDefault();if(k==='a'&&!K.a)edge=true;K[k]=1;wake()});
+addEventListener('keyup',e=>{const k=map[e.code];if(k)K[k]=0});
+document.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;
+ const on=e=>{e.preventDefault();if(k==='a'&&!K.a)edge=true;K[k]=1;b.classList.add('on');wake()};
+ const off=()=>{K[k]=0;b.classList.remove('on')};
+ b.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,off));
+ b.addEventListener('contextmenu',e=>e.preventDefault())});
+C.addEventListener('pointerdown',e=>{e.preventDefault();edge=true;K.a=1;wake()});
+['pointerup','pointerleave','pointercancel'].forEach(t=>C.addEventListener(t,()=>K.a=0));
+const hit=()=>{const p=edge;edge=false;return p};
+
+/* sound */
+let AC=null,muted=false;
+function wake(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
+function snd(f,d=.08,t='square',v=.04,f2){if(muted||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=t;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+d+.02)}catch(e){}}
+const slapSnd=()=>{snd(200,.3,'sawtooth',.1,40);snd(1200,.07,'square',.06,150)};
+const muteB=document.getElementById('mute');
+muteB.addEventListener('click',()=>{muted=!muted;muteB.textContent=muted?'Sound off':'Sound on';muteB.setAttribute('aria-pressed',muted)});
+
+/* sprites */
+function wheel(x,y,t){circ(x,y,4,'#151515');circ(x,y,1.6,'#9a9a9a');R(x+Math.cos(t*12)*2.6-.5,y+Math.sin(t*12)*2.6-.5,1,1,'#ddd')}
+function rick(x,g,t){R(x+4,g-36,40,4,'#ffd84a');R(x+2,g-32,46,12,'#f0b400');R(x+5,g-31,12,3,'#ffe27a');
+ R(x,g-20,58,13,'#1c1c1c');R(x+46,g-30,10,12,'#9fd8ff');
+ R(x+38,g-29,7,6,'#a86a3f');R(x+38,g-31,7,2,'#efe6cc');R(x+38,g-25,7,1,'#111');R(x+37,g-23,9,4,'#c9a86a');
+ R(x,g-9,58,3,'#1f8a4c');R(x+1,g-18,3,3,'#ff4b2b');wheel(x+9,g-4,t);wheel(x+19,g-4,t);wheel(x+51,g-4,t)}
+function man(x,g,f=0,c='#69a7d8'){R(x-3,g-9,3,9-(f?2:0),'#3a4d7a');R(x+1,g-9,3,f?9:7,'#3a4d7a');R(x-4,g-18,9,10,c);
+ R(x-3,g-24,8,7,'#b5764a');R(x-4,g-27,10,4,'#ff4b2b');R(x+1,g-22,4,2,'#222');R(x,g-19,3,1,'#5a2e14')}
+function rider(x,g,t,push){R(x-12,g-11,24,6,'#e8463a');R(x+9,g-22,2,12,'#333');R(x+7,g-23,6,2,'#333');wheel(x-8,g-4,t);wheel(x+9,g-4,t);
+ R(x-6,g-23,8,11,'#69a7d8');R(x-5,g-30,8,7,'#b5764a');R(x-6,g-33,10,4,'#ff4b2b');R(x,g-28,4,2,'#222');R(x+2,g-20,8,2,'#b5764a');
+ const k=push?Math.sin(t*14)*3:0;R(x-9+k,g-12,3,12,'#3a4d7a');R(x-10+k,g-1,5,2,'#151515')}
+function mtyre(x,y,t){circ(x,y,9,'#151515');circ(x,y,5,'#9a9a9a');R(x-3,y-3,2,2,'#fff');R(x+1,y-3,2,2,'#fff');R(x-2,y+1,4,3,'#7a0d00');if(Math.sin(t*20)>0){R(x-14,y-10,3,1,'#ff4b2b');R(x+11,y-10,3,1,'#ff4b2b')}}
+function ai(x,y,t){X.strokeStyle='#ffd84a';X.lineWidth=1;X.beginPath();X.ellipse(x,y-18,8,3,0,0,7);X.stroke();
+ R(x-10,y-14,20,28,'#2b3a4f');R(x-10,y-14,3,28,'#3c506b');R(x-7,y-11,14,8,'#0e1622');R(x-5,y-7,3,1,'#58e1ff');R(x+2,y-7,3,1,'#58e1ff');R(x-1,y-5,2,1,'#58e1ff');R(x,y-10,1,1,'#ff4b2b');
+ for(let i=0;i<3;i++){R(x-7,y+i*4,14,2,'#1b2533');R(x+5,y+i*4,1,1,((t*3+i)|0)%2?'#7dffb0':'#ff9933')}}
+function hand(x,y){R(x-14,y-10,28,22,'#e0a070');for(let i=0;i<4;i++)R(x-14+i*7,y-26+(i===0||i===3?4:0),6,17,'#e0a070');R(x+14,y-2,10,6,'#e0a070');R(x-14,y+10,28,4,'#c98a5a');R(x-14,y-10,2,22,'#f2bc8c')}
+function crown(x,y){R(x-6,y,12,4,'#ffd84a');R(x-6,y-3,2,3,'#ffd84a');R(x-1,y-4,2,4,'#ffd84a');R(x+4,y-3,2,3,'#ffd84a');R(x-1,y+1,2,2,'#ff4b2b')}
+function hearts(n,x,y){for(let i=0;i<3;i++){const c=i<n?'#ff4b2b':'#4a3a3a',o=x+i*11;R(o,y+1,3,3,c);R(o+4,y+1,3,3,c);R(o,y+3,7,3,c);R(o+1,y+6,5,1,c);R(o+2,y+7,3,1,c)}}
+function bar(lbl,v,x,y,w,c){tx(lbl,x,y);const o=x+lbl.length*8+4;R(o,y-1,w,9,'#000');R(o+1,y,(w-2)*Math.max(0,Math.min(1,v)),7,c)}
+
+/* backdrops */
+function sky(a,b){const g=X.createLinearGradient(0,0,0,GR);g.addColorStop(0,a);g.addColorStop(1,b);X.fillStyle=g;X.fillRect(0,0,W,GR)}
+const BLD=[...Array(12)].map((_,i)=>({w:22+(i*37%22),h:36+(i*53%62)}));const BT=BLD.reduce((s,b)=>s+b.w+8,0);
+function city(off){let x=-(off%BT);while(x<W){for(const b of BLD){if(x<W&&x+b.w>0){R(x,GR-b.h,b.w,b.h,'#e98f55');for(let wy=GR-b.h+6;wy<GR-10;wy+=12)for(let wx=x+4;wx<x+b.w-5;wx+=9)R(wx,wy,4,5,'#ffd9a6')}x+=b.w+8}}}
+function road(off){R(0,GR,W,H-GR,'#4a4a4a');R(0,GR-2,W,3,'#2e2e2e');for(let x=-(off%60);x<W;x+=60)R(x,GR+12,26,3,'#eee')}
+
+/* pop-up words */
+let pops=[];const pop=(s,x,y,c='#ffd84a')=>pops.push({s,x:Math.max(40,Math.min(280,x)),y,c,t:0});
+function drawPops(dt){pops=pops.filter(p=>(p.t+=dt)<1.1);for(const p of pops)tx(p.s,p.x,p.y-p.t*18,p.c,8,'center')}
+
+/* game state */
+let st='title',lv=0,total=0,hi=0,shake=0,flash=0,G={},slap=null,HIDE=false;
+try{hi=+localStorage.getItem('twr-hi')||0}catch(e){}
+function end(why,quote,pts){if(st!=='play')return;st='slap';total+=Math.max(0,Math.round(pts));slap={t:0,why,quote,x:G.px,y:G.py,hit:false,pts:Math.max(0,Math.round(pts))}}
+
+/* LEVEL 1 */
+const L1={name:'LEVEL 1: PUSH THE REPUBLIC',how:['Foot-push the rickshaw to the CNG station.','A = JUMP potholes. Grab LOGIC bulbs.','Dodge BREAKING NEWS from the roof tyre.'],
+init(){G={t:0,km:0,sense:0,lives:3,y:0,vy:0,inv:0,obs:[],bulbs:[],news:[],nObs:1.2,nB:1.5,nN:3,sign:260,goal:12}},
+update(dt){const g=G,sp=80,px=60;g.t+=dt;g.km+=dt*.04;g.inv-=dt;
+ if(hit()&&g.y===0){g.vy=178;snd(520,.1,'square',.04,900)}
+ g.vy-=430*dt;g.y+=g.vy*dt;if(g.y<=0){g.y=0;if(g.vy<0)g.vy=0}
+ g.sign-=sp*.5*dt;if(g.sign<-40)g.sign=360;
+ if((g.nObs-=dt)<0){g.obs.push({x:330,w:12+Math.random()*8});g.nObs=1+Math.random()*1.2}
+ if((g.nB-=dt)<0){g.bulbs.push({x:330,y:GR-44-Math.random()*22});g.nB=.9+Math.random()}
+ if((g.nN-=dt)<0){g.news.push({x:112,y:GR-54,vx:-50-Math.random()*45,vy:-60-Math.random()*40});g.nN=2+Math.random()*1.5;snd(300,.05,'triangle',.03)}
+ const py=GR-g.y-18;g.px=px;g.py=py;
+ for(const o of g.obs){o.x-=sp*dt;if(!o.hit&&g.inv<=0&&g.y<5&&o.x<px+8&&o.x+o.w>px-10){o.hit=1;g.lives--;g.inv=1.2;shake=.3;snd(90,.2,'sawtooth',.06,50);pop(pick(['PUSH, BHAI!','POTHOLE!','UNDER REPAIR SINCE 1987']),px+30,py-24,'#ff6b4a')}}
+ for(const b of g.bulbs){b.x-=sp*dt;if(!b.got&&Math.abs(b.x-px)<11&&Math.abs(b.y-py)<15){b.got=1;g.sense++;snd(880,.08,'square',.04,1320);pop(pick(['RTI FILED','FACT CHECKED','BUDGET READ','QUESTION ASKED','MANIFESTO READ']),b.x+10,b.y-16)}}
+ for(const n of g.news){n.x+=n.vx*dt;n.y+=n.vy*dt;n.vy+=140*dt;if(!n.hit&&g.inv<=0&&Math.abs(n.x-px)<10&&Math.abs(n.y-py)<15){n.hit=1;g.sense=Math.max(0,g.sense-2);g.inv=.8;snd(200,.15,'square',.05,120);pop(pick(['BREAKING: NOTHING','9 PANELISTS AGREE','SOURCES SAY SOURCES']),px+40,py-26,'#ff6b4a')}}
+ g.obs=g.obs.filter(o=>o.x>-30);g.bulbs=g.bulbs.filter(b=>b.x>-10&&!b.got);g.news=g.news.filter(n=>n.y<GR+10&&!n.hit);
+ if(g.sense>=g.goal)end('TOO MUCH SENSE','Driver: "Bhai, this rickshaw runs on CNG, not logic."',g.sense*100+300);
+ else if(g.lives<=0)end('YOU SLOWED DOWN THE REPUBLIC','Driver: "Push. Do not think."',g.sense*100);
+ else if(g.t>60)end('STILL 2 KM TO CNG','Driver: "Same time tomorrow. Same as 1947."',g.sense*100+100)},
+draw(){const g=G;sky('#ffb36b','#ffe3a3');city(g.t*20);road(g.t*80);
+ R(g.sign,GR-64,3,62,'#555');R(g.sign-30,GR-80,62,16,'#1f8a4c');tx('CNG 2KM',g.sign+2,GR-76,'#fff',8,'center');
+ for(const o of g.obs){X.fillStyle='#222';X.beginPath();X.ellipse(o.x+o.w/2,GR+4,o.w/2,3,0,0,7);X.fill()}
+ for(const b of g.bulbs){if((g.t*6|0)%2)circ(b.x,b.y,7,'#fff27a44');circ(b.x,b.y,4,'#fff27a');R(b.x-2,b.y+3,4,3,'#999')}
+ for(const n of g.news){R(n.x-5,n.y-4,10,8,'#f4f0e2');R(n.x-4,n.y-3,8,2,'#ff4b2b');R(n.x-4,n.y+1,8,1,'#888')}
+ rick(78,GR,g.t);mtyre(110,GR-46-Math.abs(Math.sin(g.t*8))*3,g.t);
+ if(!HIDE&&!(g.inv>0&&(g.t*20|0)%2))rider(60,GR-g.y,g.t,g.y===0);
+ hearts(g.lives,4,4);bar('SENSE',g.sense/g.goal,44,5,60,'#fff27a');tx('PUSHED '+g.km.toFixed(1)+'KM',316,5,'#fff',8,'right')}};
+
+/* LEVEL 2 */
+const PX=212,PY=30,PL=34;
+const pend=g=>{const x1=PX+PL*Math.sin(g.a1),y1=PY+PL*Math.cos(g.a1);return[x1,y1,x1+PL*Math.sin(g.a2),y1+PL*Math.cos(g.a2)]};
+const L2={name:'LEVEL 2: THE DOUBLE PENDULUM',how:['Two-thirds majority. Chaos unlocked.','Keep the red bob in the ORDER ring.','LEFT/RIGHT nudge. HOLD A to appeal for calm.'],
+init(){G={t:0,a1:2.5,a2:-2,w1:0,w2:0,order:0,pat:1,kick:3,trail:[],won:0}},
+update(dt){const g=G;g.t+=dt;g.px=46;g.py=GR-14;hit();
+ if(g.won){g.won+=dt;if(g.won>2.4)end('ORDER RESTORED. NOT BY YOU.','Chaos chose its own king. Applications from the public are not entertained.',g.order*10+600);return}
+ const brake=K.a&&g.pat>0;g.pat=brake?Math.max(0,g.pat-dt/3.5):Math.min(1,g.pat+dt/12);
+ if((g.kick-=dt)<0){g.kick=2+Math.random()*2;const k=(Math.random()<.5?-1:1)*(3+Math.random()*4);g.w2+=k;g.w1-=k*.4;shake=.15;snd(140,.12,'square',.05,70);pop(pick(['COALITION WHIP!','AMENDMENT!','FLOOR CROSSING!','RESORT POLITICS!','BREAKING!']),PX,16,'#ff6b4a')}
+ const tq=(K.r-K.l)*7,damp=.06+(brake?3:0),n=8,h=dt*1.6/n;
+ for(let i=0;i<n;i++){const d=g.a1-g.a2,den=3-Math.cos(2*g.a1-2*g.a2);
+  const al1=(-3*9.8*Math.sin(g.a1)-9.8*Math.sin(g.a1-2*g.a2)-2*Math.sin(d)*(g.w2*g.w2+g.w1*g.w1*Math.cos(d)))/den+tq-damp*g.w1;
+  const al2=(2*Math.sin(d)*(2*g.w1*g.w1+2*9.8*Math.cos(g.a1)+g.w2*g.w2*Math.cos(d)))/den+tq*.6-damp*g.w2;
+  g.w1+=al1*h;g.w2+=al2*h;g.a1+=g.w1*h;g.a2+=g.w2*h}
+ const p=pend(g);g.trail.push([p[2],p[3]]);if(g.trail.length>50)g.trail.shift();
+ const inZone=Math.hypot(p[2]-PX,p[3]-(PY+2*PL))<14;g.order=Math.max(0,Math.min(100,g.order+(inZone?32:-9)*dt));
+ if(g.order>=100){g.won=.001;snd(660,.1);snd(990,.25);pop('ORDER!',PX,40,'#7dffb0')}
+ else if(g.t>35)end('CHAOS WON ON POINTS','Professor: "Chaos auditions people. You did not get a callback."',g.order*10)},
+draw(){const g=G;R(0,0,W,H,'#e9d9b8');R(124,8,176,136,'#8a5a2b');R(128,12,168,128,'#245c3f');
+ X.strokeStyle='#7dffb0';X.lineWidth=1;X.setLineDash([3,3]);X.beginPath();X.arc(PX,PY+2*PL,14,0,7);X.stroke();X.setLineDash([]);tx('ORDER',PX-18,PY+2*PL-4,'#7dffb0',8,'right');
+ R(PX-30,PY-2,60,3,'#ddd');X.strokeStyle='#ff9933';X.globalAlpha=.6;X.beginPath();g.trail.forEach(([x,y],i)=>i?X.lineTo(x,y):X.moveTo(x,y));X.stroke();X.globalAlpha=1;
+ const [x1,y1,x2,y2]=pend(g);X.strokeStyle='#f4f4e8';X.lineWidth=2;X.beginPath();X.moveTo(PX,PY);X.lineTo(x1,y1);X.lineTo(x2,y2);X.stroke();X.lineWidth=1;circ(x1,y1,4,'#ffd84a');circ(x2,y2,5,'#ff4b2b');
+ R(0,GR,W,H-GR,'#b98a55');R(0,GR-2,W,3,'#8a6440');
+ if(!HIDE)man(46,GR,((g.t*4)|0)%2&&(K.l||K.r)?1:0);
+ if(K.a&&g.pat>0&&!g.won)tx('CALM, PLEASE!',46,GR-44,'#58a6ff',8,'center');
+ if(g.won){man(306,GR,0,'#ff9933');R(302,GR-17,9,2,'#ffd84a');crown(306,Math.min(GR-31,-10+g.won*110));if(g.won>1)tx('CHAOS ANOINTS...',PX,56,'#ffd84a',8,'center');if(g.won>1.6)tx('SOMEONE ELSE.',PX,70,'#fff',8,'center')}
+ bar('ORDER',g.order/100,4,6,66,'#7dffb0');bar('CALM ',g.pat,4,20,66,'#58a6ff');tx('TIME '+Math.max(0,Math.ceil(35-g.t)),4,34,'#fff',8)}};
+
+/* LEVEL 3 */
+const L3={name:'LEVEL 3: NETI NETI',how:['Ask the system. A = fire a question.','Tyres reply with forms. The machine reflects.','Survive 30 seconds of governance.'],
+init(){G={t:0,x:160,lives:3,inv:0,cd:0,shots:[],forms:[],score:0,nf:1,aiX:160,ty:['L','E','J','M'].map((k,i)=>({k,base:50+i*73,x:50+i*73,hp:3,y:62,ph:i}))}},
+update(dt){const g=G;g.t+=dt;g.inv-=dt;g.cd-=dt;
+ g.x=Math.max(10,Math.min(310,g.x+(K.r-K.l)*125*dt));g.px=g.x;g.py=GR-14;
+ if((hit()||K.a)&&g.cd<=0){g.shots.push({x:g.x,y:GR-32});g.cd=.28;snd(760,.05,'square',.03,1100)}
+ for(const t of g.ty)t.x=t.base+Math.sin(g.t*1.3+t.ph)*22;
+ g.aiX=160+Math.sin(g.t*.8)*30;const ay=24;
+ for(const s of g.shots){s.y-=170*dt;
+  for(const t of g.ty)if(!s.dead&&Math.abs(s.x-t.x)<10&&Math.abs(s.y-t.y)<10){s.dead=1;t.hp--;g.score+=50;snd(500,.06);
+   pop(t.k==='L'?pick(['WALKOUT!','ADJOURNED']):t.k==='E'?pick(['NOTED','ORDINANCE!']):t.k==='J'?pick(['2041','RESERVED']):pick(['BREAKING!','PANEL OF 9']),t.x,t.y-16);
+   if(t.hp<=0){t.hp=3;g.score+=200;pop('REINSTATED',t.x,t.y+18,'#ff6b4a')}}
+  if(!s.dead&&Math.abs(s.x-g.aiX)<11&&Math.abs(s.y-ay)<16){s.dead=1;g.forms.push({x:g.aiX,y:ay+16,vx:(g.x-g.aiX)*.55,vy:95,k:'NETI'});pop('NETI NETI',g.aiX,ay+22,'#58e1ff');snd(300,.12,'triangle',.05,620)}}
+ if((g.nf-=dt)<0){const t=pick(g.ty);g.forms.push({x:t.x,y:t.y+10,vx:(Math.random()-.5)*24,vy:55+g.t*1.6,k:'FORM'});g.nf=Math.max(.35,.9-g.t*.015)}
+ for(const f of g.forms){f.x+=f.vx*dt;f.y+=f.vy*dt;if(!f.dead&&g.inv<=0&&Math.abs(f.x-g.x)<9&&Math.abs(f.y-(GR-14))<14){f.dead=1;g.lives--;g.inv=1.2;shake=.3;snd(90,.2,'sawtooth',.06,50);pop(f.k==='NETI'?'NOT THIS':'FILL IN TRIPLICATE',g.x,GR-46,'#ff6b4a')}}
+ g.shots=g.shots.filter(s=>!s.dead&&s.y>-10);g.forms=g.forms.filter(f=>!f.dead&&f.y<H+10);
+ if(g.lives<=0)end('QUESTION DISMISSED','Judiciary tyre: "Next hearing: 2041. Do not ask again."',g.score);
+ else if(g.t>=30)end('YOUR QUESTION HAS BEEN NOTED','Superintelligence: "Neti neti." The system thanks you for participating.',g.score+500)},
+draw(){const g=G;R(0,0,W,H,'#132a4a');for(let i=0;i<26;i++)R((i*53)%W,(i*37)%120+6,2,2,((g.t*3+i)|0)%3?'#1d3d66':'#58e1ff');R(0,GR,W,H-GR,'#0b1b30');R(0,GR-2,W,2,'#58e1ff55');
+ ai(g.aiX,24,g.t);
+ for(const t of g.ty){mtyre(t.x,t.y,g.t);tx(t.k,t.x,t.y+12,'#ffd84a',8,'center');for(let i=0;i<3;i++)R(t.x-6+i*5,t.y+22,3,2,i<t.hp?'#7dffb0':'#334')}
+ for(const s of g.shots)tx('?',s.x,s.y,'#ffd84a',8,'center');
+ for(const f of g.forms){if(f.k==='NETI'){circ(f.x,f.y,4,'#58e1ff');circ(f.x,f.y,2,'#0e1622')}else{R(f.x-4,f.y-5,8,10,'#f4f0e2');R(f.x-3,f.y-3,6,1,'#888');R(f.x-3,f.y,6,1,'#888');R(f.x-3,f.y+2,4,1,'#888')}}
+ if(!HIDE&&!(g.inv>0&&(g.t*20|0)%2)){man(g.x,GR,((g.t*8)|0)%2&&(K.l||K.r)?1:0);R(g.x+6,GR-34,9,10,'#fff');tx('?',g.x+7,GR-33,'#151515',8)}
+ hearts(g.lives,4,GR+6);tx('Q '+g.score,316,GR+6,'#fff',8,'right');tx(String(Math.max(0,Math.ceil(30-g.t))),160,GR+6,'#fff',8,'center')}};
+
+const LV=[L1,L2,L3];
+
+/* screens */
+function drawTitle(){sky('#ff9a5a','#ffe3a3');city(OT*20);road(OT*60);rick(176,GR,OT);mtyre(208,GR-46-Math.abs(Math.sin(OT*8))*3,OT);rider(158,GR,OT,true);
+ R(0,10,W,48,'#151515dd');tx('THREE-WHEELER',160,16,'#ffc400',16,'center');tx('REPUBLIC: THE GAME',160,40,'#fff',8,'center');
+ R(26,64,268,34,'#151515aa');wrap('You are the Common Man. Make sense. See what happens.',160,70,250,'#fff',8,'center');
+ if(blink())tx('PRESS A OR TAP',80,108,'#7dffb0',8,'center');if(hi)tx('HI '+hi,316,108,'#fff',8,'right')}
+function drawIntro(){R(0,0,W,H,'#151515');const L=LV[lv];R(0,22,W,24,'#ffc400');tx(L.name,160,30,'#151515',8,'center');
+ let y=62;for(const s of L.how)y=wrap(s,160,y,288,'#fff',8,'center')+4;
+ tx('SENSE SO FAR: '+total,160,134,'#ffd84a',8,'center');if(blink())tx('PRESS A',160,154,'#7dffb0',8,'center')}
+function drawSlap(dt){slap.t+=dt;const t=slap.t,sx=slap.x,sy=slap.y;
+ const hx=t<.35?W+30-(W+16-sx)*(t/.35):sx+14+(t-.35)*40;
+ if(t>=.35&&!slap.hit){slap.hit=true;HIDE=true;slapSnd();shake=.4;flash=.12}
+ if(t<1)hand(hx,sy);
+ if(slap.hit){const u=t-.35;X.save();X.translate(sx-u*240,sy-u*170+u*u*70);X.rotate(-u*12);man(0,12);X.restore();
+  for(let i=0;i<4;i++){const a=t*8+i*1.6;tx('*',sx+Math.cos(a)*16,sy-24+Math.sin(a)*6,'#ffd84a',8,'center')}
+  if(u<.9)tx('SLAP!',Math.max(60,Math.min(260,sx+30)),Math.max(8,sy-48),'#ff4b2b',16,'center')}
+ if(t>1.5){R(16,34,288,116,'#000000e0');X.strokeStyle='#ffd84a';X.strokeRect(16.5,34.5,287,115);
+  tx('SLAPPED. CAST OFF.',160,42,'#ff4b2b',8,'center');const y=wrap(slap.why,160,58,272,'#ffd84a',8,'center');wrap(slap.quote,160,y+4,272,'#fff',8,'center');
+  tx('+'+slap.pts+' SENSE',40,136,'#7dffb0',8);if(blink())tx('PRESS A',288,136,'#7dffb0',8,'right')}}
+function drawOver(){R(0,0,W,H,'#0a0a14');for(let i=0;i<44;i++)R((i*71+OT*6*(i%3+1))%W,(i*29)%H,1,1,'#fff');
+ X.save();X.translate(46+Math.sin(OT)*8,88+Math.cos(OT*.7)*8);X.rotate(OT*1.5);man(0,12);X.restore();
+ X.save();X.translate(240,170);X.scale(.6,.6);rick(0,0,OT);X.restore();tx('2KM TO CNG',254,156,'#ffd84a',8,'center');
+ tx('CAST OFF THE SYSTEM',184,12,'#ff4b2b',8,'center');tx('SENSE MADE: '+total,184,32,'#ffd84a',8,'center');tx('HIGH SCORE: '+hi,184,46,'#fff',8,'center');
+ wrap('You were logical three times. You were slapped three times. The rickshaw is still 2 km from the CNG station.',184,66,226,'#fff',8,'center');
+ if(OT>1&&blink())tx('PRESS A TO TRY AGAIN',110,168,'#7dffb0',8,'center')}
+
+document.getElementById('reset').addEventListener('click',()=>{st='title';lv=0;total=0;HIDE=false;pops=[];OT=0});
+
+const m=/^#level-([123])$/.exec(location.hash);if(m){st='intro';lv=+m[1]-1}
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;OT+=dt;
+ X.save();if(shake>0){shake-=dt;X.translate(Math.round((Math.random()-.5)*4),Math.round((Math.random()-.5)*4))}
+ if(st==='title'){drawTitle();if(hit()){st='intro';lv=0;total=0;snd(660,.1)}}
+ else if(st==='intro'){drawIntro();if(hit()){LV[lv].init();HIDE=false;pops=[];st='play';snd(880,.1)}}
+ else if(st==='play'){LV[lv].update(dt);LV[lv].draw();drawPops(dt)}
+ else if(st==='slap'){LV[lv].draw();drawPops(dt);drawSlap(dt);
+  if(slap.t>1.5){if(hit()){lv++;if(lv<3)st='intro';else{st='over';OT=0;if(total>hi){hi=total;try{localStorage.setItem('twr-hi',hi)}catch(e){}}}}}else hit()}
+ else if(st==='over'){drawOver();if(OT>1&&hit()){st='title';OT=0}}
+ X.restore();if(flash>0){flash-=dt;R(0,0,W,H,'#ffffffaa')}
+ requestAnimationFrame(frame)}
+const go=()=>requestAnimationFrame(t=>{last=t;frame(t)});
+if(document.fonts&&document.fonts.load){document.fonts.load('8px "Press Start 2P"').then(go,go)}else go();
+}
+</script>
+</body>
+</html>

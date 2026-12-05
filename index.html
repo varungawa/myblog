@@ -34,7 +34,7 @@ h1,h2,h3{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.0
 .topnav a{color:var(--bg);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
 .topnav span{display:flex;gap:16px;flex-wrap:wrap}
 </style>
-<nav class="topnav" aria-label="Site"><a href="./">VARUN / STORIES</a><span><a href="#previous">Previous stories</a><a href="history/">History</a><a href="3ps/">3Ps</a></span></nav>
+<nav class="topnav" aria-label="Site"><a href="./">VARUN / STORIES</a><span><a href="play/three-wheeler-republic/">Play the game</a><a href="#previous">Previous stories</a><a href="history/">History</a><a href="3ps/">3Ps</a></span></nav>
 
 <!-- SPRITES: every character is an original drawing -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -95,6 +95,7 @@ h1,h2,h3{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.0
 .coverart svg{display:block;width:100%;height:auto}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .acts a{font-family:Bangers,Impact,sans-serif;font-size:20px;color:var(--ink);background:var(--paper);border:3px solid var(--ink);padding:8px 14px;text-decoration:none;box-shadow:4px 4px 0 var(--ink);min-height:44px;display:inline-flex;align-items:center}
+.acts a.play{background:var(--hot);color:#fff}
 .acts a:hover,.acts a:focus-visible{background:var(--hot);color:#fff;outline:none}
 @media(max-width:760px){.cover{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -103,7 +104,7 @@ h1,h2,h3{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.0
 <div class="tagline">A dark-humour cartoon in three acts</div>
 <h1>Three-Wheeler Republic</h1>
 <p>Democracy as a Mumbai rickshaw. Coalition maths as chaos theory. The singularity as a server rack that would rather meditate than work.</p>
-<nav class="acts" aria-label="Acts"><a href="#cold-open">Cold open</a><a href="#act-one">Act one</a><a href="#act-two">Act two</a><a href="#cast">The cast</a></nav>
+<nav class="acts" aria-label="Acts"><a class="play" href="play/three-wheeler-republic/">Play the game</a><a href="#cold-open">Cold open</a><a href="#act-one">Act one</a><a href="#act-two">Act two</a><a href="#cast">The cast</a></nav>
 </div>
 <div class="coverart"><svg viewBox="0 0 400 240" role="img" aria-label="A rickshaw with three tyres and a screaming fourth tyre on its roof, pushed by a man on a scooter">
 <use href="#bgStreet" width="400" height="240"/>
@@ -151,6 +152,14 @@ h1,h2,h3{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.0
 .card p{margin:2px 0 0;font-size:15px;line-height:1.35}
 #cast h2{font-size:clamp(36px,5vw,52px);margin-bottom:20px}
 </style>
+<style>
+.cta{background:var(--ink);color:#fff;text-align:center}
+.cta h2{font-size:clamp(32px,5vw,48px);color:var(--bg)}
+.cta p{margin:10px auto 18px;max-width:46ch}
+.cta a{display:inline-flex;align-items:center;min-height:48px;font-family:Bangers,Impact,sans-serif;font-size:24px;background:var(--hot);color:#fff;border:3px solid #fff;padding:6px 22px;text-decoration:none;box-shadow:5px 5px 0 #fff}
+</style>
+<section class="band cta"><div class="wrap"><h2>Now you push the rickshaw</h2><p>An old-school arcade game in three levels. You are the Common Man. You try to make sense. The system slaps you.</p><a href="play/three-wheeler-republic/">Insert coin: play the game</a></div></section>
+
 <section class="band" id="cast"><div class="wrap"><h2>The cast</h2><div class="cast" id="castGrid"></div></div></section>
 
 <style>
